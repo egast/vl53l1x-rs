@@ -11,7 +11,7 @@ readme = "README.md"
 categories = ["embedded", "no-std"]
 
 [dependencies]
-embedded-hal = "0.2.7"
+embedded-hal = "1.0.0"
 vl53l1-reg = "0.1.0"
 cfg-if = "1.0.0"
 

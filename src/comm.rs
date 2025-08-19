@@ -63,12 +63,11 @@ cfg_if! {
             }
         }
     } else {
-        use embedded_hal::blocking::i2c::{Write as I2CWrite, WriteRead};
         impl<I2C> Write for I2C
-        where I2C : I2CWrite,
-            <I2C as I2CWrite>::Error : Debug
+        where I2C : embedded_hal::i2c::I2c,
+            <I2C >::Error : Debug
         {
-            type Error = <I2C as I2CWrite>::Error;
+            type Error = I2C::Error;
             fn write_registers(&mut self, address: u8, register: [u8; 2], bytes: &[u8]) -> Result<(), Self::Error> {
                 assert!(bytes.len() <= 4);
 
@@ -83,10 +82,10 @@ cfg_if! {
         }
 
         impl<I2C> Read for I2C
-        where I2C : WriteRead,
-            <I2C as WriteRead>::Error : Debug
+        where I2C :  embedded_hal::i2c::I2c,
+            I2C ::Error : Debug
         {
-            type Error = <I2C as WriteRead>::Error;
+            type Error = I2C::Error;
             fn read_registers(&mut self, address: u8, register: [u8; 2], bytes: &mut [u8]) -> Result<(), Self::Error> {
                 self.write_read(address, &register, bytes)
             }
